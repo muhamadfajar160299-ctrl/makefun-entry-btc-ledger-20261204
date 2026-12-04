@@ -41,7 +41,7 @@ const TREND_GUARD = 0.015; // skip buys when close is this far below slow avg
 // rejected: the current close oscillates around the slow average, so
 // switching exits on it whipsaws (32-35 trades, worst score in every
 // window). One fixed, patient exit rule beats a clever switching one.
-const TAKE_PROFIT = 0.102; // take profit: exit when up this far above avg entry
+const TAKE_PROFIT = 0.11; // take profit: exit when up this far above avg entry
 const STOP_LOSS = 0.05; // exit when close is this far below avg entry (wide: catastrophe stop, not noise)
 const STALE_STEPS = 200; // exit a position held this long (50h), backstop only
 const TRAIL = 99; // trailing stop: off by default (see STRATEGY.md)
