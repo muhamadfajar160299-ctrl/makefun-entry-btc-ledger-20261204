@@ -32,7 +32,7 @@ import * as readline from "node:readline";
 const FAST_W = 12; // fast average window, in candles (3h)
 const SLOW_W = 48; // slow average window, in candles (12h)
 const DIP1 = 0.008; // first dip: close this far below fast average
-const DIP2 = 0.016; // second dip: close this far below fast average
+const DIP2 = 0.008; // second dip: close this far below fast average (same as DIP1: double down on the same dip)
 const TREND_GUARD = 0.015; // skip buys when close is this far below slow avg
 // Exits: rare by design. Every exit/re-entry pays ~0.6% in fees plus
 // fill slippage, so the bot rides positions and exits only on:
@@ -41,15 +41,15 @@ const TREND_GUARD = 0.015; // skip buys when close is this far below slow avg
 // rejected: the current close oscillates around the slow average, so
 // switching exits on it whipsaws (32-35 trades, worst score in every
 // window). One fixed, patient exit rule beats a clever switching one.
-const TAKE_PROFIT = 99; // uptrend: effectively no take-profit
-const STOP_LOSS = 0.015; // exit when close is this far below avg entry
+const TAKE_PROFIT = 0.102; // take profit: exit when up this far above avg entry
+const STOP_LOSS = 0.05; // exit when close is this far below avg entry (wide: catastrophe stop, not noise)
 const STALE_STEPS = 200; // exit a position held this long (50h), backstop only
 const TRAIL = 99; // trailing stop: off by default (see STRATEGY.md)
 const TRAIL_ARM = 0.008; // trailing stop arms once the peak is this far above entry
 const MOM_ENTRY = 0.003; // momentum entry: close this far above fast avg + above slow avg
 const STOP_COOLDOWN = 12; // steps after a stop-loss before buying the asset again
 const FLATTEN_STEP = 280; // sell everything from this step on
-const TRANCHE_PCT = 25; // % of total holdings per buy tranche
+const TRANCHE_PCT = 50; // % of total holdings per buy tranche (full size: capture the whole dip recovery)
 const COOLDOWN = 4; // steps after a sell before buying the asset again
 const STEP_MS = 900000; // 15 minutes per candle
 
